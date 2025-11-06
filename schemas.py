@@ -9,6 +9,7 @@ class Analysis(BaseModel):
     title: str
     topics: List[str]
     sentiment: str
+    confidence_score: float
     keywords: List[str]
     created_at: datetime
 

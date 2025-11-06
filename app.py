@@ -34,6 +34,7 @@ def analyze(req: AnalyzeRequest, db: Session = Depends(get_db)):
         title=result.get("title", ""),
         topics=result.get("topics", []),
         sentiment=result.get("sentiment", ""),
+        confidence_score=result.get("confidence_score", 0.0),
         keywords=result.get("keywords", []),
     )
     db.add(analysis)
@@ -47,6 +48,7 @@ def analyze(req: AnalyzeRequest, db: Session = Depends(get_db)):
         title=analysis.title,
         topics=analysis.topics,
         sentiment=analysis.sentiment,
+        confidence_score=analysis.confidence_score,
         keywords=analysis.keywords,
         created_at=analysis.created_at
     )
@@ -81,6 +83,7 @@ def search(topic: str = Query(..., min_length=1), db: Session = Depends(get_db))
             title=a.title,
             topics=a.topics,
             sentiment=a.sentiment,
+            confidence_score=a.confidence_score,
             keywords=a.keywords,
             created_at=a.created_at
         )

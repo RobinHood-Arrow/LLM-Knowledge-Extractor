@@ -20,6 +20,7 @@ class Analysis(Base):
     title: Mapped[str] = mapped_column(Text)
     topics: Mapped[List[str]] = mapped_column(JSON, default=list)
     sentiment: Mapped[str] = mapped_column(Text)
+    confidence_score: Mapped[float] = mapped_column()
     keywords: Mapped[List[str]] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
@@ -31,6 +32,7 @@ class Analysis(Base):
             "title": self.title,
             "topics": self.topics,
             "sentiment": self.sentiment,
+            "confidence_score": self.confidence_score,
             "keywords": self.keywords,
             "created_at": self.created_at.isoformat(),
         }

@@ -78,7 +78,7 @@ def _extract_top_nouns(text: str, top_n: int = 3) -> List[str]:
 
 
 def _call_openai(text: str) -> Dict[str, Any]:
-    """Call OpenAI's ChatCompletion to get structured metadata (summary, title, topics, sentiment)."""
+    """Call OpenAI's ChatCompletion to get structured metadata (summary, title, topics, sentiment, confidence_score)."""
 
     client = openai.OpenAI(
         api_key=os.environ.get("OPENAI_API_KEY"),
@@ -89,7 +89,7 @@ def _call_openai(text: str) -> Dict[str, Any]:
         instructions=(
             "You are a string for JSON generator. Given an input text, produce a JSON object with the following keys:"
             " summary (1-2 sentence summary), title (string or null), topics (array of up to 3 short topic strings),"
-            " sentiment (one of positive/neutral/negative). Return ONLY valid String so that can I parse it directly to make json."
+            " sentiment (one of positive/neutral/negative), confidence_score (float between 0 and 1). Return ONLY valid String so that can I parse it directly to make json."
         ),
         input=f"Text:\n\n{text}",
     )
@@ -126,6 +126,7 @@ def analyze_text(
     title = parsed.get("title", "") or ""
     topics = parsed.get("topics", []) or []
     sentiment = parsed.get("sentiment", "") or ""
+    confidence_score = parsed.get("confidence_score", 0.0)
 
     keywords = _extract_top_nouns(text, top_n=3)
 
@@ -134,6 +135,7 @@ def analyze_text(
         "title": title if title else "",
         "topics": topics,
         "sentiment": sentiment,
+        "confidence_score": confidence_score,
         "keywords": keywords,
     }
 
