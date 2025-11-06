@@ -1,4 +1,5 @@
-from typing import List, Optional, Dict, Any
+from typing import List
+from datetime import datetime
 from pydantic import BaseModel
 
 
@@ -9,6 +10,7 @@ class Analysis(BaseModel):
     topics: List[str]
     sentiment: str
     keywords: List[str]
+    created_at: datetime
 
 
 class AnalyzeRequest(BaseModel):

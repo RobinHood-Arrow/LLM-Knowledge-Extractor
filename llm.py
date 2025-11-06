@@ -108,7 +108,7 @@ def analyze_text(
     text: str
 ) -> Dict[str, Any]:
     """Analyze a block of unstructured text.
-    
+
     Returns a dictionary with keys:
     - summary: 1-2 sentence summary (string)
     - title
@@ -121,8 +121,6 @@ def analyze_text(
         raise TypeError("text must be a string")
 
     parsed = _call_openai(text)
-
-    print(parsed, type(parsed))
 
     summary = parsed.get("summary", "") or ""
     title = parsed.get("title", "") or ""
